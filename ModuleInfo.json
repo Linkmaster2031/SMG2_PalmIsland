@@ -1,0 +1,19 @@
+{
+  "Name": "PalmIsland in SMG2",
+  "Author": "gaimerI17, Linkmaster2031",
+  "Description": "The PalmIsland object from Sea Slide and Loopdeeloop Galaxies in Galaxy 2",
+  "SupportedGames": [
+    "SB4"
+  ],
+  "ModuleData": [
+    {
+      "NameObjFactory": [
+        {
+          "Name": "PalmIsland",
+          "Function": "createExtActor<PalmIsland>",
+          "Include": "PalmIsland.h"
+        }
+      ]
+    }
+  ]
+}
