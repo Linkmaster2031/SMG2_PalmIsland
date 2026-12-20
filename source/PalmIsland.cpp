@@ -11,6 +11,7 @@
 #include "JSystem/JMATrigonometric.h"
 #include "revolution/types.h"
 
+#define GET_NERVE(cls, nerve) (&Nrv##cls::nerve::sInstance)
 namespace NrvPalmIsland {
     FULL_NERVE(PalmIslandNrvWait, PalmIsland, Wait);
     FULL_NERVE(PalmIslandNrvFloat, PalmIsland, Float);
@@ -37,10 +38,10 @@ void PalmIsland::init(const JMapInfoIter& rIter) {
     sensor = getSensor("body");
     MR::initCollisionParts(this, "PalmIsland", sensor, nullptr);
     initEffectKeeper(0, nullptr, false);
-    initSound(2, false);
+    initSound(2, "PalmIsland", &mTranslation, false);
     MR::setClippingTypeSphereContainsModelBoundingBox(this, 100.0f);
     _8C = MR::getRandom(0l, 60);
-    initNerve(GET_NERVE(PalmIsland, PalmIslandNrvWait));
+    initNerve(GET_NERVE(PalmIsland, PalmIslandNrvWait), 0);
     makeActorAppeared();
 }
 
@@ -56,7 +57,7 @@ inline void PalmIsland::exeWait() {
 #pragma opt_propagation off
 void PalmIsland::exeFloat() {
     if (MR::isFirstStep(this)) {
-        _90 = mPosition;
+        _90 = mTranslation;
         MR::emitEffect(this, "Ripple");
         MR::setEffectHostSRT(this, "Ripple", &_90, nullptr, nullptr);
     }
@@ -73,6 +74,6 @@ void PalmIsland::exeFloat() {
     }
 
     _9C = temp;
-    mVelocity.scale(value, *getGravity());
+    mVelocity.scale(value, mGravity);
 }
 #pragma pop
